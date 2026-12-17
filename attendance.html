@@ -2,1243 +2,1778 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veranda Living — PG Room Management System</title>
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
-  />
-
-  <title>Student Attendance Dashboard</title>
-
+  <!-- Google Fonts: Instrument Serif & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
   />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            border: "hsl(var(--border))",
+            input: "hsl(var(--input))",
+            ring: "hsl(var(--ring))",
+            background: "hsl(var(--background))",
+            foreground: "hsl(var(--foreground))",
+            primary: {
+              DEFAULT: "hsl(var(--primary))",
+              foreground: "hsl(var(--primary-foreground))",
+            },
+            secondary: {
+              DEFAULT: "hsl(var(--secondary))",
+              foreground: "hsl(var(--secondary-foreground))",
+            },
+            destructive: {
+              DEFAULT: "hsl(var(--destructive))",
+              foreground: "hsl(var(--destructive-foreground))",
+            },
+            muted: {
+              DEFAULT: "hsl(var(--muted))",
+              foreground: "hsl(var(--muted-foreground))",
+            },
+            accent: {
+              DEFAULT: "hsl(var(--accent))",
+              foreground: "hsl(var(--accent-foreground))",
+            },
+            popover: {
+              DEFAULT: "hsl(var(--popover))",
+              foreground: "hsl(var(--popover-foreground))",
+            },
+            card: {
+              DEFAULT: "hsl(var(--card))",
+              foreground: "hsl(var(--card-foreground))",
+            },
+            sidebar: {
+              DEFAULT: "hsl(var(--sidebar-background))",
+              foreground: "hsl(var(--sidebar-foreground))",
+              primary: "hsl(var(--sidebar-primary))",
+              "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+              accent: "hsl(var(--sidebar-accent))",
+              "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+              border: "hsl(var(--sidebar-border))",
+            },
+          },
+          fontFamily: {
+            heading: ['"Instrument Serif"', "Georgia", '"Times New Roman"', "serif"],
+            body: ['"Inter"', "ui-sans-serif", "system-ui", "sans-serif"],
+            display: ['"Instrument Serif"', "Georgia", '"Times New Roman"', "serif"],
+            mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+          },
+          borderRadius: {
+            lg: "var(--radius)",
+            md: "calc(var(--radius) - 2px)",
+            sm: "calc(var(--radius) - 4px)",
+          },
+        },
+      },
+    };
+  </script>
 
   <style>
-    /* ---------- Global reset ---------- */
+    :root {
+      --background: 40 24% 97%;
+      --foreground: 170 12% 12%;
+      --card: 0 0% 100%;
+      --card-foreground: 170 12% 12%;
+      --popover: 0 0% 100%;
+      --popover-foreground: 170 12% 12%;
+      --primary: 166 40% 23%;
+      --primary-foreground: 150 20% 98%;
+      --secondary: 42 18% 93%;
+      --secondary-foreground: 170 12% 16%;
+      --muted: 42 16% 94%;
+      --muted-foreground: 170 6% 40%;
+      --accent: 150 14% 91%;
+      --accent-foreground: 170 12% 16%;
+      --destructive: 0 62% 44%;
+      --destructive-foreground: 0 0% 98%;
+      --border: 40 12% 88%;
+      --input: 40 12% 85%;
+      --ring: 166 40% 23%;
+      --chart-1: 166 40% 28%;
+      --chart-2: 22 60% 52%;
+      --chart-3: 38 52% 58%;
+      --chart-4: 210 25% 44%;
+      --chart-5: 340 34% 55%;
+      --radius: 0.85rem;
+      --font-heading: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sidebar-background: 168 22% 9%;
+      --sidebar-foreground: 150 14% 88%;
+      --sidebar-primary: 152 34% 56%;
+      --sidebar-primary-foreground: 168 22% 9%;
+      --sidebar-accent: 168 14% 16%;
+      --sidebar-accent-foreground: 150 14% 95%;
+      --sidebar-border: 168 12% 19%;
+      --sidebar-ring: 152 34% 56%;
+    }
+
     * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      border-color: hsl(var(--border));
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     body {
-      min-height: 100vh;
-      padding: 1rem 0.75rem 2rem;
-      color: #0b2a3e;
-      background: linear-gradient(145deg, #f0f6fb 0%, #e3edf5 100%);
+      background-color: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font-family: var(--font-body);
+      background-image:
+        radial-gradient(900px 500px at 100% -10%, hsl(34 50% 94% / 0.9), transparent 70%),
+        radial-gradient(700px 400px at -10% 110%, hsl(28 40% 95% / 0.8), transparent 70%);
+      background-attachment: fixed;
     }
 
-    .page-wrapper {
-      width: 100%;
-      max-width: 1300px;
-      margin: auto;
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      letter-spacing: -0.01em;
     }
 
-    /* ---------- Header ---------- */
-    .main-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      padding: 0 0.25rem;
+    ::selection {
+      background: hsl(22 68% 40% / 0.16);
     }
 
-    .main-header h1 {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      color: #0b2a3e;
-      font-size: clamp(1.25rem, 3vw, 1.8rem);
-      font-weight: 700;
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
     }
-
-    .main-header h1 i {
-      color: #1f7a9e;
-    }
-
-    .month-selector {
-      height: 42px;
-      padding: 0 0.9rem;
-      border: 1px solid rgba(42, 127, 170, 0.15);
-      border-radius: 24px;
-      outline: none;
-      color: #1a4b62;
-      background: rgba(255, 255, 255, 0.85);
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    /* ---------- Top navigation ---------- */
-    .top-navigation {
-      display: flex;
-      gap: 0.45rem;
-      overflow-x: auto;
-      margin-bottom: 1rem;
-      padding: 0.35rem;
-      border: 1px solid rgba(42, 127, 170, 0.1);
-      border-radius: 40px;
-      background: rgba(255, 255, 255, 0.72);
-      box-shadow: 0 5px 15px rgba(0, 30, 50, 0.04);
+    .no-scrollbar {
+      -ms-overflow-style: none;
       scrollbar-width: none;
     }
 
-    .top-navigation::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-btn {
-      min-width: max-content;
-      height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0 1rem;
-      border: 0;
-      border-radius: 30px;
-      color: #517287;
-      background: transparent;
-      font-size: 0.78rem;
+    .eyebrow {
+      font-size: 11px;
       font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: hsl(var(--muted-foreground));
     }
 
-    .nav-btn:hover {
-      color: #1f5775;
-      background: #edf7fb;
+    .panel {
+      border-radius: 1rem;
+      border: 1px solid hsl(var(--border) / 0.7);
+      background-color: hsl(var(--card));
+      box-shadow: 0 1px 2px rgba(28, 20, 12, 0.04), 0 12px 32px -24px rgba(28, 20, 12, 0.35);
     }
 
-    .nav-btn.active {
-      color: white;
-      background: linear-gradient(135deg, #1c6e8c, #2f98b9);
-      box-shadow: 0 5px 12px rgba(26, 94, 122, 0.2);
+    .animate-rise {
+      animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    /* ---------- Main card ---------- */
-    .main-card {
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      border-radius: 30px;
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow:
-        0 15px 40px rgba(0, 35, 55, 0.1),
-        0 3px 10px rgba(0, 0, 0, 0.03);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    /* ---------- Page sections ---------- */
-    .dashboard-section {
-      display: none;
-      padding: 1.4rem;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .dashboard-section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
+    @keyframes rise {
       from {
         opacity: 0;
-        transform: translateY(5px);
+        transform: translateY(10px);
       }
-
       to {
         opacity: 1;
         transform: translateY(0);
       }
     }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .section-heading h2 {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: #0b2a3e;
-      font-size: 1.15rem;
-    }
-
-    .section-heading h2 i {
-      color: #2a7faa;
-    }
-
-    .section-heading p {
-      margin-top: 0.25rem;
-      color: #7895a4;
-      font-size: 0.76rem;
-    }
-
-    /* ---------- Personal information ---------- */
-    .profile-layout {
-      display: grid;
-      grid-template-columns: 270px 1fr;
-      gap: 1.2rem;
-    }
-
-    .profile-card {
-      padding: 1.3rem;
-      border: 1px solid rgba(42, 127, 170, 0.1);
-      border-radius: 24px;
-      text-align: center;
-      background: #f5faff;
-    }
-
-    .student-avatar {
-      width: 100px;
-      height: 100px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 0.8rem;
-      border: 4px solid #d6eaf2;
-      border-radius: 50%;
-      color: white;
-      background: linear-gradient(135deg, #1c6e8c, #2f98b9);
-      font-size: 1.7rem;
-      font-weight: 700;
-      box-shadow: 0 5px 12px rgba(26, 94, 122, 0.18);
-    }
-
-    .profile-card h2 {
-      margin-bottom: 0.3rem;
-      color: #0b2a3e;
-      font-size: 1.15rem;
-    }
-
-    .profile-card p {
-      color: #648395;
-      font-size: 0.78rem;
-    }
-
-    .active-label {
-      display: inline-block;
-      margin-top: 0.8rem;
-      padding: 0.3rem 0.75rem;
-      border-radius: 20px;
-      color: #0c6337;
-      background: #d6f0e1;
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
-
-    .details-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.8rem;
-    }
-
-    .detail-box {
-      padding: 0.9rem;
-      border: 1px solid rgba(42, 127, 170, 0.1);
-      border-radius: 18px;
-      background: #f5faff;
-    }
-
-    .detail-box span {
-      display: block;
-      margin-bottom: 0.3rem;
-      color: #7895a4;
-      font-size: 0.7rem;
-    }
-
-    .detail-box strong {
-      color: #0b2a3e;
-      font-size: 0.82rem;
-    }
-
-    /* ---------- Summary cards ---------- */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.9rem;
-    }
-
-    .summary-card {
-      padding: 1rem;
-      border: 1px solid rgba(42, 127, 170, 0.1);
-      border-radius: 20px;
-      background: #f5faff;
-    }
-
-    .summary-card i {
-      margin-bottom: 0.55rem;
-      color: #2a7faa;
-      font-size: 1.1rem;
-    }
-
-    .summary-label {
-      color: #7895a4;
-      font-size: 0.72rem;
-    }
-
-    .summary-value {
-      margin-top: 0.25rem;
-      color: #0b2a3e;
-      font-size: 1.3rem;
-      font-weight: 800;
-    }
-
-    .summary-card.present i {
-      color: #55ae7e;
-    }
-
-    .summary-card.absent i {
-      color: #d56c6c;
-    }
-
-    .summary-card.late i {
-      color: #e2a333;
-    }
-
-    .summary-card.percentage i {
-      color: #816bc4;
-    }
-
-    /* ---------- Tables ---------- */
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid rgba(42, 127, 170, 0.1);
-      border-radius: 20px;
-    }
-
-    .attendance-table,
-    .daily-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    .attendance-table {
-      min-width: 800px;
-    }
-
-    .daily-table {
-      min-width: 970px;
-    }
-
-    .attendance-table thead,
-    .daily-table thead {
-      color: white;
-      background: linear-gradient(135deg, #1c6e8c, #2f98b9);
-    }
-
-    .attendance-table th,
-    .daily-table th {
-      padding: 0.9rem 0.8rem;
-      font-size: 0.74rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .attendance-table th i,
-    .daily-table th i {
-      margin-right: 4px;
-      font-size: 0.7rem;
-    }
-
-    .attendance-table td,
-    .daily-table td {
-      padding: 0.8rem;
-      border-bottom: 1px solid rgba(42, 127, 170, 0.08);
-      color: #315f73;
-      font-size: 0.78rem;
-      white-space: nowrap;
-    }
-
-    .attendance-table tbody tr:hover,
-    .daily-table tbody tr:hover {
-      background: #f3faff;
-    }
-
-    .subject-name {
-      color: #0b2a3e;
-      font-weight: 700;
-    }
-
-    .percentage,
-    .status-badge {
-      display: inline-block;
-      min-width: 60px;
-      padding: 0.25rem 0.55rem;
-      border-radius: 20px;
-      text-align: center;
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
-
-    .percentage.good,
-    .status-badge.present {
-      color: #0c6337;
-      background: #d6f0e1;
-    }
-
-    .percentage.warning,
-    .status-badge.late {
-      color: #a7650d;
-      background: #fef0d9;
-    }
-
-    .percentage.danger,
-    .status-badge.absent {
-      color: #a13f3f;
-      background: #f7dede;
-    }
-
-    /* ---------- Buttons ---------- */
-    .export-btn {
-      height: 38px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0 0.9rem;
-      border: 1px solid rgba(42, 127, 170, 0.18);
-      border-radius: 22px;
-      color: #1a5775;
-      background: white;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .export-btn:hover {
-      border-color: #2a7faa;
-      background: #f5faff;
-    }
-
-    /* ---------- Information box ---------- */
-    .notice-box {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      margin-top: 1rem;
-      padding: 0.9rem;
-      border-radius: 17px;
-      color: #315f73;
-      background: #e3f0f7;
-      font-size: 0.78rem;
-      line-height: 1.5;
-    }
-
-    .notice-box i {
-      margin-top: 2px;
-      color: #2a7faa;
-    }
-
-    .footer-info {
-      margin-top: 1.2rem;
-      color: #7895a4;
-      font-size: 0.75rem;
-      text-align: center;
-    }
-
-    /* ---------- Responsive design ---------- */
-    @media (max-width: 1050px) {
-      .summary-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (max-width: 750px) {
-      .profile-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .profile-card {
-        text-align: center;
-      }
-
-      .top-navigation {
-        border-radius: 18px;
-      }
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 0.6rem;
-      }
-
-      .main-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .month-selector {
-        width: 100%;
-      }
-
-      .dashboard-section {
-        padding: 1rem;
-      }
-
-      .summary-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .export-btn {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .details-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .summary-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-btn {
-        padding: 0 0.75rem;
-        font-size: 0.72rem;
-      }
-    }
   </style>
 </head>
-
-<body>
-  <main class="page-wrapper">
-
-    <!-- Header -->
-    <header class="main-header">
-      <h1>
-        <i class="fas fa-chart-line"></i>
-        Student Attendance Dashboard
-      </h1>
-
-      <select class="month-selector" id="monthSelector">
-        <option value="July 2026">July 2026</option>
-        <option value="June 2026">June 2026</option>
-        <option value="May 2026">May 2026</option>
-      </select>
-    </header>
-
-    <!-- Top selection navigation -->
-    <nav class="top-navigation">
-      <button class="nav-btn active" data-target="personalSection">
-        <i class="fas fa-user"></i>
-        Personal data
-      </button>
-
-      <button class="nav-btn" data-target="dailySection">
-        <i class="fas fa-calendar-day"></i>
-        Daily attendance
-      </button>
-
-      <button class="nav-btn" data-target="subjectSection">
-        <i class="fas fa-book-open"></i>
-        Subject-wise attendance
-      </button>
-
-      <button class="nav-btn" data-target="summarySection">
-        <i class="fas fa-chart-pie"></i>
-        Summary
-      </button>
-    </nav>
-
-    <section class="main-card">
-
-      <!-- Personal data section -->
-      <section class="dashboard-section active" id="personalSection">
-        <div class="section-heading">
-          <div>
-            <h2>
-              <i class="fas fa-user-graduate"></i>
-              Personal student information
-            </h2>
-
-            <p>
-              Complete personal, academic, and contact details.
-            </p>
-          </div>
-        </div>
-
-        <div class="profile-layout">
-          <div class="profile-card">
-            <div class="student-avatar">AS</div>
-
-            <h2>Arjun Sharma</h2>
-
-            <p>Student ID: STU-10024</p>
-            <p>B.Tech Computer Science</p>
-            <p>Year 2 · CSE-A</p>
-
-            <span class="active-label">
-              <i class="fas fa-circle-check"></i>
-              Active student
-            </span>
-          </div>
-
-          <div class="details-grid">
-            <div class="detail-box">
-              <span>Full name</span>
-              <strong>Arjun Sharma</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Date of birth</span>
-              <strong>14 August 2005</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Gender</span>
-              <strong>Male</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Category</span>
-              <strong>General</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>University / College</span>
-              <strong>Anna University</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Department</span>
-              <strong>Computer Science Engineering</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Year and section</span>
-              <strong>Second Year · CSE-A</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Roll number</span>
-              <strong>CS2024-024</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Email address</span>
-              <strong>arjun.sharma@student.edu</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Mobile number</span>
-              <strong>+91 98765 43210</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Parent / Guardian</span>
-              <strong>Ramesh Sharma</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Guardian contact</span>
-              <strong>+91 98765 43211</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Address</span>
-              <strong>Chennai, Tamil Nadu</strong>
-            </div>
-
-            <div class="detail-box">
-              <span>Admission year</span>
-              <strong>2024</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Daily attendance section -->
-      <section class="dashboard-section" id="dailySection">
-        <div class="section-heading">
-          <div>
-            <h2>
-              <i class="fas fa-calendar-check"></i>
-              Daily attendance
-            </h2>
-
-            <p>
-              Subject attendance status for every working day in the selected month.
-            </p>
-          </div>
-
-          <button class="export-btn" id="dailyExportBtn">
-            <i class="fas fa-file-csv"></i>
-            Export daily report
-          </button>
-        </div>
-
-        <div class="table-scroll">
-          <table class="daily-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Day</th>
-                <th>Mathematics</th>
-                <th>Data Structures</th>
-                <th>DBMS</th>
-                <th>Computer Networks</th>
-                <th>Operating Systems</th>
-                <th>Total present</th>
-                <th>Total absent</th>
-              </tr>
-            </thead>
-
-            <tbody id="dailyTableBody">
-              <!-- Generated using JavaScript -->
-            </tbody>
-          </table>
-        </div>
-
-        <div class="notice-box">
-          <i class="fas fa-circle-info"></i>
-
-          <span>
-            Present and late classes are counted as attended classes.
-            Sundays are excluded from the monthly attendance calculation.
-          </span>
-        </div>
-      </section>
-
-      <!-- Subject-wise attendance section -->
-      <section class="dashboard-section" id="subjectSection">
-        <div class="section-heading">
-          <div>
-            <h2>
-              <i class="fas fa-book-open"></i>
-              Subject-wise attendance
-            </h2>
-
-            <p>
-              Attendance details for every subject during the selected month.
-            </p>
-          </div>
-
-          <button class="export-btn" id="subjectExportBtn">
-            <i class="fas fa-file-csv"></i>
-            Export subject report
-          </button>
-        </div>
-
-        <div class="table-scroll">
-          <table class="attendance-table">
-            <thead>
-              <tr>
-                <th>Subject</th>
-                <th>Total classes</th>
-                <th>Total present</th>
-                <th>Total absent</th>
-                <th>Total late</th>
-                <th>Attendance percentage</th>
-                <th>Attendance status</th>
-              </tr>
-            </thead>
-
-            <tbody id="subjectTableBody">
-              <!-- Generated using JavaScript -->
-            </tbody>
-          </table>
-        </div>
-
-        <div class="notice-box">
-          <i class="fas fa-triangle-exclamation"></i>
-
-          <span>
-            Students with attendance below 75% may require academic
-            counseling or additional attendance monitoring.
-          </span>
-        </div>
-      </section>
-
-      <!-- Summary section -->
-      <section class="dashboard-section" id="summarySection">
-        <div class="section-heading">
-          <div>
-            <h2>
-              <i class="fas fa-chart-pie"></i>
-              Attendance summary
-            </h2>
-
-            <p>
-              Overall attendance performance for the selected month.
-            </p>
-          </div>
-
-          <button class="export-btn" id="summaryExportBtn">
-            <i class="fas fa-download"></i>
-            Download summary
-          </button>
-        </div>
-
-        <div class="summary-grid">
-          <div class="summary-card">
-            <i class="fas fa-calendar-days"></i>
-            <div class="summary-label">Total classes</div>
-            <div class="summary-value" id="totalClasses">0</div>
-          </div>
-
-          <div class="summary-card present">
-            <i class="fas fa-user-check"></i>
-            <div class="summary-label">Total present</div>
-            <div class="summary-value" id="totalPresent">0</div>
-          </div>
-
-          <div class="summary-card absent">
-            <i class="fas fa-user-xmark"></i>
-            <div class="summary-label">Total absent</div>
-            <div class="summary-value" id="totalAbsent">0</div>
-          </div>
-
-          <div class="summary-card late">
-            <i class="fas fa-clock"></i>
-            <div class="summary-label">Total late</div>
-            <div class="summary-value" id="totalLate">0</div>
-          </div>
-
-          <div class="summary-card percentage">
-            <i class="fas fa-percent"></i>
-            <div class="summary-label">Overall percentage</div>
-            <div class="summary-value" id="overallPercentage">0%</div>
-          </div>
-        </div>
-
-        <div class="notice-box">
-          <i class="fas fa-circle-info"></i>
-
-          <span id="summaryMessage">
-            Attendance summary will be displayed here.
-          </span>
-        </div>
-      </section>
-    </section>
-
-    <div class="footer-info">
-      <i class="fas fa-shield-halved"></i>
-      Confidential student attendance report
+<body class="min-h-screen overflow-x-hidden">
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-sidebar text-sidebar-foreground border-b border-sidebar-border">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-sidebar-primary/20 border border-sidebar-primary/40 flex items-center justify-center text-sidebar-primary">
+        <i data-lucide="building-2" class="w-4 h-4"></i>
+      </div>
+      <div>
+        <div class="font-heading text-xl leading-none tracking-tight text-white">Veranda Living</div>
+        <div class="text-[10px] uppercase tracking-[0.14em] text-sidebar-foreground/60">PG Manager</div>
+      </div>
     </div>
-  </main>
+    <button
+      id="mobile-menu-btn"
+      onclick="toggleSidebar()"
+      class="p-2 rounded-lg hover:bg-sidebar-accent text-sidebar-foreground transition-colors"
+      aria-label="Toggle Menu"
+    >
+      <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+  </header>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div
+    id="sidebar-backdrop"
+    onclick="toggleSidebar()"
+    class="fixed inset-0 z-40 bg-black/45 backdrop-blur-xs hidden lg:hidden"
+  ></div>
+
+  <div class="flex min-h-screen">
+    <!-- Sidebar Navigation -->
+    <aside
+      id="sidebar"
+      class="fixed inset-y-0 left-0 z-50 w-64 bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-out"
+    >
+      <!-- Brand -->
+      <div class="px-6 py-6 border-b border-sidebar-border flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-sidebar-primary/15 border border-sidebar-primary/35 flex items-center justify-center text-sidebar-primary">
+            <i data-lucide="building-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="font-heading text-2xl leading-none text-white">Veranda Living</h1>
+            <p class="text-[10px] uppercase tracking-[0.16em] text-sidebar-foreground/55 mt-1">Residency Suite</p>
+          </div>
+        </div>
+        <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg hover:bg-sidebar-accent">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="px-4 pt-5 pb-2">
+        <div class="text-[10px] uppercase tracking-[0.16em] text-sidebar-foreground/50 px-2 mb-2 font-semibold">Portal Mode</div>
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-sidebar-accent/70 border border-sidebar-border">
+          <button
+            id="mode-manager-btn"
+            onclick="setPortalMode('manager')"
+            class="py-1.5 px-2 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5"
+          >
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            Manager
+          </button>
+          <button
+            id="mode-guest-btn"
+            onclick="setPortalMode('guest')"
+            class="py-1.5 px-2 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5"
+          >
+            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+            Self-Reg
+          </button>
+        </div>
+      </div>
+
+      <!-- Nav Links -->
+      <nav id="manager-nav" class="flex-1 px-3 py-4 space-y-1 overflow-y-auto no-scrollbar">
+        <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          Dashboard
+        </button>
+        <button onclick="navigate('rooms')" data-nav="rooms" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+          <i data-lucide="bed-double" class="w-4 h-4"></i>
+          Rooms & Beds
+        </button>
+        <button onclick="navigate('guests')" data-nav="guests" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          Guests & Register
+        </button>
+        <button onclick="navigate('rent')" data-nav="rent" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">
+          <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+          Rent Ledger
+        </button>
+      </nav>
+
+      <!-- Guest Mode Hint -->
+      <div id="guest-nav-hint" class="hidden flex-1 px-5 py-6 text-xs text-sidebar-foreground/70 leading-relaxed">
+        <div class="p-3.5 rounded-xl bg-sidebar-accent/70 border border-sidebar-border">
+          <div class="font-semibold text-sidebar-foreground mb-1 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sidebar-primary"></i>
+            Resident Self-Registration
+          </div>
+          Share this kiosk view with incoming guests so they can select an available bed and submit their ID details directly into the register.
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-4 py-4 border-t border-sidebar-border space-y-2">
+        <button
+          onclick="confirmResetData()"
+          class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent transition-colors border border-sidebar-border/80"
+        >
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          Reset Sample Data
+        </button>
+        <div class="text-[11px] text-center text-sidebar-foreground/45">
+          All changes saved locally
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-4 sm:px-6 lg:px-10 py-6 lg:py-8">
+      <div class="max-w-6xl mx-auto">
+        <!-- View Container -->
+        <div id="app-content"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Reusable Modal Backdrop -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+    <div id="modal-box" class="panel w-full max-w-xl max-h-[90vh] overflow-y-auto no-scrollbar animate-rise">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-border/70 sticky top-0 bg-card z-10">
+        <div>
+          <p id="modal-eyebrow" class="eyebrow">Action</p>
+          <h2 id="modal-title" class="text-2xl text-foreground leading-tight">Modal Title</h2>
+        </div>
+        <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-secondary text-muted-foreground transition-colors" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <script>
-    const subjects = [
-      "Mathematics",
-      "Data Structures",
-      "DBMS",
-      "Computer Networks",
-      "Operating Systems"
+    // =========================================================================
+    // STATE & SAMPLE DATA
+    // =========================================================================
+    const STORAGE_KEY = "veranda_pg_manager_v1";
+
+    const DEFAULT_ROOMS = [
+      {
+        id: "r101",
+        number: "101",
+        name: "Garden Suite",
+        floor: "1st Floor",
+        sharing: "Single",
+        capacity: 1,
+        ac: true,
+        rent: 14500,
+        amenities: ["Attached Bath", "Wi-Fi", "Balcony", "Work Desk"],
+      },
+      {
+        id: "r102",
+        number: "102",
+        name: "Teak Double",
+        floor: "1st Floor",
+        sharing: "Double",
+        capacity: 2,
+        ac: true,
+        rent: 9500,
+        amenities: ["Wi-Fi", "Wardrobe", "Geyser", "Housekeeping"],
+      },
+      {
+        id: "r201",
+        number: "201",
+        name: "Courtyard Triple",
+        floor: "2nd Floor",
+        sharing: "Triple",
+        capacity: 3,
+        ac: false,
+        rent: 7000,
+        amenities: ["Wi-Fi", "Ceiling Fan", "Locker", "Study Lamp"],
+      },
+      {
+        id: "r202",
+        number: "202",
+        name: "Terrace Double",
+        floor: "2nd Floor",
+        sharing: "Double",
+        capacity: 2,
+        ac: false,
+        rent: 8200,
+        amenities: ["Wi-Fi", "Balcony", "Laundry Access"],
+      },
+      {
+        id: "r301",
+        number: "301",
+        name: "Breeze Quad",
+        floor: "3rd Floor",
+        sharing: "4-Sharing",
+        capacity: 4,
+        ac: true,
+        rent: 6500,
+        amenities: ["Wi-Fi", "AC", "RO Water", "Individual Lockers"],
+      },
     ];
 
-    const sections = document.querySelectorAll(".dashboard-section");
-    const navButtons = document.querySelectorAll(".nav-btn");
+    const DEFAULT_GUESTS = [
+      {
+        id: "g1",
+        name: "Arjun Krishnan",
+        phone: "98401 23456",
+        email: "arjun.k@example.com",
+        idType: "Aadhaar",
+        idNumber: "4821-9903-1120",
+        emergencyContact: "98401 11223",
+        occupation: "Software Engineer, Zoho",
+        joinDate: "2026-08-01",
+        roomId: "r101",
+        bedNumber: 1,
+        rent: 14500,
+        deposit: 29000,
+        rentStatus: "Paid",
+        active: true,
+      },
+      {
+        id: "g2",
+        name: "Meera Nair",
+        phone: "97890 44512",
+        email: "meera.nair@example.com",
+        idType: "PAN",
+        idNumber: "ABCPN4421K",
+        emergencyContact: "94440 88710",
+        occupation: "UX Designer, Freshworks",
+        joinDate: "2026-09-12",
+        roomId: "r102",
+        bedNumber: 1,
+        rent: 9500,
+        deposit: 19000,
+        rentStatus: "Paid",
+        active: true,
+      },
+      {
+        id: "g3",
+        name: "Rohan Deshmukh",
+        phone: "96001 55320",
+        email: "rohan.d@example.com",
+        idType: "Aadhaar",
+        idNumber: "7712-3044-8912",
+        emergencyContact: "98201 44019",
+        occupation: "M.Tech, IIT Madras",
+        joinDate: "2026-10-05",
+        roomId: "r102",
+        bedNumber: 2,
+        rent: 9500,
+        deposit: 15000,
+        rentStatus: "Pending",
+        active: true,
+      },
+      {
+        id: "g4",
+        name: "Karthik Subramanian",
+        phone: "99405 66781",
+        email: "karthik.s@example.com",
+        idType: "Aadhaar",
+        idNumber: "3390-8812-4501",
+        emergencyContact: "94432 10293",
+        occupation: "Data Analyst, TCS",
+        joinDate: "2026-07-18",
+        roomId: "r201",
+        bedNumber: 1,
+        rent: 7000,
+        deposit: 14000,
+        rentStatus: "Paid",
+        active: true,
+      },
+      {
+        id: "g5",
+        name: "Priya Venkatesh",
+        phone: "91762 90831",
+        email: "priya.v@example.com",
+        idType: "Passport",
+        idNumber: "P8841023",
+        emergencyContact: "98409 33211",
+        occupation: "Chartered Accountant",
+        joinDate: "2026-11-01",
+        roomId: "r202",
+        bedNumber: 1,
+        rent: 8200,
+        deposit: 16400,
+        rentStatus: "Pending",
+        active: true,
+      },
+      {
+        id: "g6",
+        name: "Siddharth Rao",
+        phone: "98842 12098",
+        email: "sid.rao@example.com",
+        idType: "Aadhaar",
+        idNumber: "6190-4455-2210",
+        emergencyContact: "98840 99001",
+        occupation: "B.Tech Final Year",
+        joinDate: "2026-11-15",
+        roomId: "r301",
+        bedNumber: 1,
+        rent: 6500,
+        deposit: 13000,
+        rentStatus: "Paid",
+        active: true,
+      },
+    ];
 
-    const dailyTableBody =
-      document.getElementById("dailyTableBody");
+    let state = {
+      rooms: [],
+      guests: [],
+      currentView: "dashboard",
+      portalMode: "manager", // 'manager' | 'guest'
+      filters: {
+        guestSearch: "",
+        guestRoom: "all",
+        guestRentStatus: "all",
+        guestActiveStatus: "active",
+      },
+    };
 
-    const subjectTableBody =
-      document.getElementById("subjectTableBody");
-
-    const monthSelector =
-      document.getElementById("monthSelector");
-
-    let dailyAttendance = [];
-
-    /* ---------- Navigation ---------- */
-    navButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const targetId = button.dataset.target;
-
-        navButtons.forEach((item) => {
-          item.classList.remove("active");
-        });
-
-        sections.forEach((section) => {
-          section.classList.remove("active");
-        });
-
-        button.classList.add("active");
-        document.getElementById(targetId).classList.add("active");
-
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-      });
-    });
-
-    /* ---------- Attendance data ---------- */
-    function randomStatus() {
-      const random = Math.random();
-
-      if (random < 0.78) {
-        return "Present";
-      }
-
-      if (random < 0.92) {
-        return "Absent";
-      }
-
-      return "Late";
-    }
-
-    function getStatusClass(status) {
-      return status.toLowerCase();
-    }
-
-    function getPercentageClass(percentage) {
-      if (percentage >= 75) {
-        return "good";
-      }
-
-      if (percentage >= 60) {
-        return "warning";
-      }
-
-      return "danger";
-    }
-
-    function formatDate(date) {
-      return date.toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
-    }
-
-    function createDailyAttendance() {
-      dailyAttendance = [];
-
-      // July 2026
-      const year = 2026;
-      const month = 6;
-
-      const numberOfDays =
-        new Date(year, month + 1, 0).getDate();
-
-      for (let day = 1; day <= numberOfDays; day++) {
-        const date = new Date(year, month, day);
-
-        // Skip Sundays
-        if (date.getDay() === 0) {
-          continue;
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.rooms = Array.isArray(parsed.rooms) ? parsed.rooms : [...DEFAULT_ROOMS];
+          state.guests = Array.isArray(parsed.guests) ? parsed.guests : [...DEFAULT_GUESTS];
+          return;
         }
-
-        const attendance = {};
-
-        subjects.forEach((subject) => {
-          attendance[subject] = randomStatus();
-        });
-
-        dailyAttendance.push({
-          date: formatDate(date),
-          day: date.toLocaleDateString("en-IN", {
-            weekday: "short"
-          }),
-          attendance
-        });
+      } catch (e) {
+        console.warn("Could not load state:", e);
       }
+      state.rooms = JSON.parse(JSON.stringify(DEFAULT_ROOMS));
+      state.guests = JSON.parse(JSON.stringify(DEFAULT_GUESTS));
+      saveState();
     }
 
-    function calculateSubjectSummary() {
-      return subjects.map((subject) => {
-        let present = 0;
-        let absent = 0;
-        let late = 0;
-
-        dailyAttendance.forEach((record) => {
-          const status = record.attendance[subject];
-
-          if (status === "Present") {
-            present++;
-          }
-
-          if (status === "Absent") {
-            absent++;
-          }
-
-          if (status === "Late") {
-            late++;
-          }
-        });
-
-        const totalClasses = present + absent + late;
-
-        // Late is counted as attended
-        const percentage = Math.round(
-          ((present + late) / totalClasses) * 100
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            rooms: state.rooms,
+            guests: state.guests,
+          })
         );
-
-        return {
-          subject,
-          totalClasses,
-          present,
-          absent,
-          late,
-          percentage
-        };
-      });
-    }
-
-    /* ---------- Render daily attendance ---------- */
-    function renderDailyAttendance() {
-      dailyTableBody.innerHTML = "";
-
-      dailyAttendance.forEach((record) => {
-        let totalPresent = 0;
-        let totalAbsent = 0;
-
-        const subjectCells = subjects.map((subject) => {
-          const status = record.attendance[subject];
-
-          if (status === "Present" || status === "Late") {
-            totalPresent++;
-          }
-
-          if (status === "Absent") {
-            totalAbsent++;
-          }
-
-          return `
-            <td>
-              <span class="status-badge ${getStatusClass(status)}">
-                ${status}
-              </span>
-            </td>
-          `;
-        }).join("");
-
-        const row = document.createElement("tr");
-
-        row.innerHTML = `
-          <td>${record.date}</td>
-          <td>${record.day}</td>
-          ${subjectCells}
-          <td>${totalPresent}</td>
-          <td>${totalAbsent}</td>
-        `;
-
-        dailyTableBody.appendChild(row);
-      });
-    }
-
-    /* ---------- Render subject attendance ---------- */
-    function renderSubjectAttendance() {
-      const summary = calculateSubjectSummary();
-
-      subjectTableBody.innerHTML = "";
-
-      summary.forEach((item) => {
-        const attendanceStatus =
-          item.percentage >= 75
-            ? "Good"
-            : "Below 75%";
-
-        const row = document.createElement("tr");
-
-        row.innerHTML = `
-          <td>
-            <span class="subject-name">
-              ${item.subject}
-            </span>
-          </td>
-
-          <td>${item.totalClasses}</td>
-          <td>${item.present}</td>
-          <td>${item.absent}</td>
-          <td>${item.late}</td>
-
-          <td>
-            <span class="percentage ${getPercentageClass(item.percentage)}">
-              ${item.percentage}%
-            </span>
-          </td>
-
-          <td>
-            <span class="percentage ${getPercentageClass(item.percentage)}">
-              ${attendanceStatus}
-            </span>
-          </td>
-        `;
-
-        subjectTableBody.appendChild(row);
-      });
-
-      updateSummary(summary);
-    }
-
-    /* ---------- Render overall summary ---------- */
-    function updateSummary(summary) {
-      let totalClasses = 0;
-      let totalPresent = 0;
-      let totalAbsent = 0;
-      let totalLate = 0;
-
-      summary.forEach((item) => {
-        totalClasses += item.totalClasses;
-        totalPresent += item.present;
-        totalAbsent += item.absent;
-        totalLate += item.late;
-      });
-
-      const overallPercentage = Math.round(
-        ((totalPresent + totalLate) / totalClasses) * 100
-      );
-
-      document.getElementById("totalClasses").textContent =
-        totalClasses;
-
-      document.getElementById("totalPresent").textContent =
-        totalPresent;
-
-      document.getElementById("totalAbsent").textContent =
-        totalAbsent;
-
-      document.getElementById("totalLate").textContent =
-        totalLate;
-
-      document.getElementById("overallPercentage").textContent =
-        `${overallPercentage}%`;
-
-      const summaryMessage =
-        document.getElementById("summaryMessage");
-
-      if (overallPercentage >= 75) {
-        summaryMessage.textContent =
-          `Arjun Sharma has ${overallPercentage}% attendance for the selected month. The attendance is above the minimum requirement of 75%.`;
-      } else {
-        summaryMessage.textContent =
-          `Arjun Sharma has ${overallPercentage}% attendance for the selected month. Additional attendance improvement is required.`;
+      } catch (e) {
+        console.warn("Could not save state:", e);
       }
     }
 
-    /* ---------- Export report ---------- */
-    function exportReport() {
-      const summary = calculateSubjectSummary();
-
-      const rows = [
-        [
-          "Student Name",
-          "Arjun Sharma"
-        ],
-        [
-          "Student ID",
-          "STU-10024"
-        ],
-        [
-          "Selected Month",
-          monthSelector.value
-        ],
-        [],
-        [
-          "Subject",
-          "Total Classes",
-          "Present",
-          "Absent",
-          "Late",
-          "Percentage"
-        ]
-      ];
-
-      summary.forEach((item) => {
-        rows.push([
-          item.subject,
-          item.totalClasses,
-          item.present,
-          item.absent,
-          item.late,
-          `${item.percentage}%`
-        ]);
-      });
-
-      rows.push([]);
-      rows.push([
-        "Date",
-        "Day",
-        ...subjects,
-        "Total Present",
-        "Total Absent"
-      ]);
-
-      dailyAttendance.forEach((record) => {
-        let present = 0;
-        let absent = 0;
-
-        const statusValues = subjects.map((subject) => {
-          const status = record.attendance[subject];
-
-          if (status === "Present" || status === "Late") {
-            present++;
-          }
-
-          if (status === "Absent") {
-            absent++;
-          }
-
-          return status;
-        });
-
-        rows.push([
-          record.date,
-          record.day,
-          ...statusValues,
-          present,
-          absent
-        ]);
-      });
-
-      const csv = rows
-        .map((row) => row.join(","))
-        .join("\n");
-
-      const blob = new Blob([csv], {
-        type: "text/csv;charset=utf-8;"
-      });
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-
-      link.href = url;
-      link.download = "arjun-sharma-attendance-report.csv";
-      link.click();
-
-      URL.revokeObjectURL(url);
+    function uid(prefix = "id") {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     }
 
-    document
-      .getElementById("dailyExportBtn")
-      .addEventListener("click", exportReport);
+    function formatINR(num) {
+      return "₹" + Number(num || 0).toLocaleString("en-IN");
+    }
 
-    document
-      .getElementById("subjectExportBtn")
-      .addEventListener("click", exportReport);
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    document
-      .getElementById("summaryExportBtn")
-      .addEventListener("click", exportReport);
+    function getRoomById(id) {
+      return state.rooms.find((r) => r.id === id);
+    }
 
-    monthSelector.addEventListener("change", () => {
-      alert(
-        `Attendance page selected for ${monthSelector.value}.`
+    function getOccupant(roomId, bedNumber) {
+      return state.guests.find(
+        (g) => g.active && g.roomId === roomId && Number(g.bedNumber) === Number(bedNumber)
       );
+    }
+
+    function getAvailableBeds() {
+      const list = [];
+      state.rooms.forEach((room) => {
+        for (let b = 1; b <= Number(room.capacity); b++) {
+          if (!getOccupant(room.id, b)) {
+            list.push({
+              roomId: room.id,
+              roomNumber: room.number,
+              roomName: room.name,
+              sharing: room.sharing,
+              ac: room.ac,
+              rent: room.rent,
+              bedNumber: b,
+            });
+          }
+        }
+      });
+      return list;
+    }
+
+    // =========================================================================
+    // TOAST & MODAL UTILITIES
+    // =========================================================================
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors =
+        type === "error"
+          ? "bg-destructive text-destructive-foreground"
+          : type === "warning"
+          ? "bg-amber-700 text-white"
+          : "bg-primary text-primary-foreground";
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium animate-rise ${colors}`;
+      toast.innerHTML = `
+        <i data-lucide="${type === "error" ? "alert-circle" : type === "warning" ? "info" : "check-circle-2"}" class="w-4 h-4 shrink-0"></i>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(6px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    }
+
+    function openModal(eyebrow, title, bodyHtml) {
+      document.getElementById("modal-eyebrow").textContent = eyebrow;
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = bodyHtml;
+      const overlay = document.getElementById("modal-overlay");
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById("modal-overlay");
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+    }
+
+    document.getElementById("modal-overlay").addEventListener("click", (e) => {
+      if (e.target.id === "modal-overlay") closeModal();
     });
 
-    /* ---------- Initial page loading ---------- */
-    createDailyAttendance();
-    renderDailyAttendance();
-    renderSubjectAttendance();
+    // =========================================================================
+    // NAVIGATION & PORTAL MODE
+    // =========================================================================
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const isClosed = sidebar.classList.contains("-translate-x-full");
+      if (isClosed) {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    function closeSidebarMobile() {
+      if (window.innerWidth < 1024) {
+        document.getElementById("sidebar").classList.add("-translate-x-full");
+        document.getElementById("sidebar-backdrop").classList.add("hidden");
+      }
+    }
+
+    function setPortalMode(mode) {
+      state.portalMode = mode;
+      const managerBtn = document.getElementById("mode-manager-btn");
+      const guestBtn = document.getElementById("mode-guest-btn");
+      const managerNav = document.getElementById("manager-nav");
+      const guestHint = document.getElementById("guest-nav-hint");
+
+      if (mode === "manager") {
+        managerBtn.className = "py-1.5 px-2 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5 bg-sidebar-primary text-sidebar-primary-foreground shadow-xs";
+        guestBtn.className = "py-1.5 px-2 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5 text-sidebar-foreground/70 hover:text-white";
+        managerNav.classList.remove("hidden");
+        guestHint.classList.add("hidden");
+      } else {
+        guestBtn.className = "py-1.5 px-2 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5 bg-sidebar-primary text-sidebar-primary-foreground shadow-xs";
+        managerBtn.className = "py-1.5 px-2 rounded-lg text-xs font-medium transition-all flex items-center justify-center gap-1.5 text-sidebar-foreground/70 hover:text-white";
+        managerNav.classList.add("hidden");
+        guestHint.classList.remove("hidden");
+      }
+
+      closeSidebarMobile();
+      render();
+    }
+
+    function navigate(view) {
+      state.currentView = view;
+      closeSidebarMobile();
+      render();
+    }
+
+    function updateNavStyles() {
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        const active = btn.getAttribute("data-nav") === state.currentView;
+        btn.className = active
+          ? "nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium bg-sidebar-accent text-sidebar-accent-foreground border border-sidebar-border/80"
+          : "nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-sidebar-foreground/75 hover:bg-sidebar-accent/50 hover:text-white transition-colors border border-transparent";
+      });
+    }
+
+    // =========================================================================
+    // MAIN RENDER
+    // =========================================================================
+    function render() {
+      updateNavStyles();
+      const container = document.getElementById("app-content");
+
+      if (state.portalMode === "guest") {
+        container.innerHTML = renderGuestSelfRegistrationView();
+      } else {
+        switch (state.currentView) {
+          case "rooms":
+            container.innerHTML = renderRoomsView();
+            break;
+          case "guests":
+            container.innerHTML = renderGuestsView();
+            break;
+          case "rent":
+            container.innerHTML = renderRentLedgerView();
+            break;
+          default:
+            container.innerHTML = renderDashboardView();
+        }
+      }
+
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // VIEW 1: DASHBOARD
+    // =========================================================================
+    function renderDashboardView() {
+      const totalRooms = state.rooms.length;
+      const totalBeds = state.rooms.reduce((sum, r) => sum + Number(r.capacity), 0);
+      const activeGuests = state.guests.filter((g) => g.active);
+      const occupiedBeds = activeGuests.length;
+      const availableBeds = Math.max(0, totalBeds - occupiedBeds);
+      const occupancyPct = totalBeds ? Math.round((occupiedBeds / totalBeds) * 100) : 0;
+
+      const collectedRent = activeGuests
+        .filter((g) => g.rentStatus === "Paid")
+        .reduce((sum, g) => sum + Number(g.rent), 0);
+      const pendingRent = activeGuests
+        .filter((g) => g.rentStatus === "Pending")
+        .reduce((sum, g) => sum + Number(g.rent), 0);
+
+      const recentGuests = [...activeGuests]
+        .sort((a, b) => (b.joinDate || "").localeCompare(a.joinDate || ""))
+        .slice(0, 5);
+
+      const pendingGuests = activeGuests.filter((g) => g.rentStatus === "Pending");
+
+      return `
+        <div class="space-y-8 animate-rise">
+          <!-- Header -->
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <p class="eyebrow">Manager Overview</p>
+              <h1 class="text-4xl sm:text-5xl text-foreground mt-1 leading-none">Property Dashboard</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="openRoomModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-secondary hover:bg-accent text-secondary-foreground text-sm font-medium border border-border transition-colors">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Add Room
+              </button>
+              <button onclick="openGuestModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium shadow-xs transition-colors">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                Register Guest
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="panel p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="eyebrow">Rooms</span>
+                <span class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-primary">
+                  <i data-lucide="door-open" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="font-heading text-4xl leading-none">${totalRooms}</div>
+              <p class="text-xs text-muted-foreground mt-2">${totalBeds} total beds across floors</p>
+            </div>
+
+            <div class="panel p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="eyebrow">Occupancy</span>
+                <span class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-primary">
+                  <i data-lucide="bed-double" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="font-heading text-4xl leading-none">${occupiedBeds}<span class="text-2xl text-muted-foreground"> / ${totalBeds}</span></div>
+              <p class="text-xs text-muted-foreground mt-2">${availableBeds} beds currently vacant (${occupancyPct}% full)</p>
+            </div>
+
+            <div class="panel p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="eyebrow">Rent Collected</span>
+                <span class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-700">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="font-heading text-4xl leading-none text-emerald-900">${formatINR(collectedRent)}</div>
+              <p class="text-xs text-muted-foreground mt-2">${activeGuests.filter((g) => g.rentStatus === "Paid").length} residents paid this month</p>
+            </div>
+
+            <div class="panel p-5">
+              <div class="flex items-center justify-between mb-3">
+                <span class="eyebrow">Rent Pending</span>
+                <span class="w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center text-amber-700">
+                  <i data-lucide="clock" class="w-4 h-4"></i>
+                </span>
+              </div>
+              <div class="font-heading text-4xl leading-none text-amber-800">${formatINR(pendingRent)}</div>
+              <p class="text-xs text-muted-foreground mt-2">${pendingGuests.length} pending payment${pendingGuests.length === 1 ? "" : "s"}</p>
+            </div>
+          </div>
+
+          <!-- Occupancy Breakdown + Alerts -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Occupancy by Room -->
+            <div class="panel p-6 lg:col-span-2">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <p class="eyebrow">Capacity Overview</p>
+                  <h2 class="text-2xl text-foreground mt-0.5">Occupancy by Room</h2>
+                </div>
+                <button onclick="navigate('rooms')" class="text-xs font-semibold text-primary hover:underline flex items-center gap-1">
+                  Manage Rooms <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <div class="space-y-4">
+                ${state.rooms
+                  .map((room) => {
+                    const occ = activeGuests.filter((g) => g.roomId === room.id).length;
+                    const cap = Number(room.capacity);
+                    const pct = cap ? Math.round((occ / cap) * 100) : 0;
+                    const barColor = pct === 100 ? "bg-primary" : pct > 0 ? "bg-emerald-600/80" : "bg-muted-foreground/30";
+                    return `
+                      <div>
+                        <div class="flex items-center justify-between text-sm mb-1.5">
+                          <div class="flex items-center gap-2">
+                            <span class="font-semibold text-foreground">Room ${escapeHtml(room.number)}</span>
+                            <span class="text-muted-foreground text-xs">${escapeHtml(room.name)} · ${escapeHtml(room.sharing)} ${room.ac ? "AC" : "Non-AC"}</span>
+                          </div>
+                          <span class="text-xs font-medium text-muted-foreground">${occ} / ${cap} beds</span>
+                        </div>
+                        <div class="h-2.5 w-full rounded-full bg-secondary overflow-hidden">
+                          <div class="h-full rounded-full ${barColor} transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join("")}
+                ${state.rooms.length === 0 ? `<p class="text-sm text-muted-foreground py-6 text-center">No rooms added yet. Click "Add Room" to get started.</p>` : ""}
+              </div>
+            </div>
+
+            <!-- Pending Rent Alerts -->
+            <div class="panel p-6 flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <p class="eyebrow">Action Needed</p>
+                  <h2 class="text-2xl text-foreground mt-0.5">Pending Dues</h2>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">${pendingGuests.length}</span>
+              </div>
+              <div class="space-y-3 flex-1">
+                ${
+                  pendingGuests.length > 0
+                    ? pendingGuests
+                        .map((g) => {
+                          const r = getRoomById(g.roomId);
+                          return `
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-secondary/60 border border-border/60">
+                              <div class="min-w-0">
+                                <div class="text-sm font-medium text-foreground truncate">${escapeHtml(g.name)}</div>
+                                <div class="text-xs text-muted-foreground">Room ${r ? escapeHtml(r.number) : "—"} · Bed ${g.bedNumber}</div>
+                              </div>
+                              <div class="flex items-center gap-2 shrink-0 ml-2">
+                                <span class="text-sm font-semibold text-amber-800">${formatINR(g.rent)}</span>
+                                <button onclick="toggleRentStatus('${g.id}')" title="Mark Paid" class="p-1.5 rounded-lg bg-card border border-border hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors">
+                                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                                </button>
+                              </div>
+                            </div>
+                          `;
+                        })
+                        .join("")
+                    : `<div class="py-10 text-center text-sm text-muted-foreground">
+                        <i data-lucide="sparkles" class="w-6 h-6 mx-auto mb-2 text-primary/60"></i>
+                        All residents are paid up!
+                      </div>`
+                }
+              </div>
+              <button onclick="navigate('rent')" class="mt-4 w-full py-2.5 rounded-xl bg-secondary hover:bg-accent text-xs font-semibold text-secondary-foreground transition-colors">
+                Open Rent Ledger
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Registrations -->
+          <div class="panel p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <p class="eyebrow">Directory</p>
+                <h2 class="text-2xl text-foreground mt-0.5">Recent Guest Registrations</h2>
+              </div>
+              <button onclick="navigate('guests')" class="text-xs font-semibold text-primary hover:underline flex items-center gap-1">
+                View All <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="overflow-x-auto no-scrollbar">
+              <table class="w-full text-sm text-left">
+                <thead>
+                  <tr class="border-b border-border text-xs uppercase tracking-wider text-muted-foreground">
+                    <th class="py-3 pr-4 font-semibold">Resident</th>
+                    <th class="py-3 px-4 font-semibold">Room & Bed</th>
+                    <th class="py-3 px-4 font-semibold">Joined</th>
+                    <th class="py-3 px-4 font-semibold">Monthly Rent</th>
+                    <th class="py-3 pl-4 font-semibold text-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border/60">
+                  ${recentGuests
+                    .map((g) => {
+                      const r = getRoomById(g.roomId);
+                      return `
+                        <tr class="hover:bg-secondary/40 transition-colors">
+                          <td class="py-3 pr-4">
+                            <div class="font-medium text-foreground">${escapeHtml(g.name)}</div>
+                            <div class="text-xs text-muted-foreground">${escapeHtml(g.occupation || g.phone)}</div>
+                          </td>
+                          <td class="py-3 px-4 text-muted-foreground">
+                            Room ${r ? escapeHtml(r.number) : "—"} · Bed ${g.bedNumber}
+                          </td>
+                          <td class="py-3 px-4 text-muted-foreground">${escapeHtml(g.joinDate || "—")}</td>
+                          <td class="py-3 px-4 font-medium">${formatINR(g.rent)}</td>
+                          <td class="py-3 pl-4 text-right">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                              g.rentStatus === "Paid"
+                                ? "bg-emerald-50 text-emerald-800 border border-emerald-200/70"
+                                : "bg-amber-50 text-amber-800 border border-amber-200/70"
+                            }">${g.rentStatus}</span>
+                          </td>
+                        </tr>
+                      `;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 2: ROOMS & BEDS
+    // =========================================================================
+    function renderRoomsView() {
+      return `
+        <div class="space-y-8 animate-rise">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <p class="eyebrow">Inventory & Bed Matrix</p>
+              <h1 class="text-4xl sm:text-5xl text-foreground mt-1 leading-none">Rooms & Beds</h1>
+            </div>
+            <button onclick="openRoomModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium shadow-xs transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Add New Room
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${state.rooms
+              .map((room) => {
+                const cap = Number(room.capacity);
+                const occCount = state.guests.filter((g) => g.active && g.roomId === room.id).length;
+                const bedsHtml = [];
+                for (let b = 1; b <= cap; b++) {
+                  const occ = getOccupant(room.id, b);
+                  if (occ) {
+                    bedsHtml.push(`
+                      <button
+                        onclick="openOccupiedBedModal('${occ.id}')"
+                        class="text-left p-3.5 rounded-xl bg-primary/5 border border-primary/25 hover:border-primary/50 hover:bg-primary/10 transition-all group"
+                      >
+                        <div class="flex items-center justify-between mb-1.5">
+                          <span class="text-[11px] font-semibold uppercase tracking-wider text-primary">Bed ${b} · Occupied</span>
+                          <span class="w-2 h-2 rounded-full ${occ.rentStatus === "Paid" ? "bg-emerald-600" : "bg-amber-500"}"></span>
+                        </div>
+                        <div class="text-sm font-semibold text-foreground truncate">${escapeHtml(occ.name)}</div>
+                        <div class="text-xs text-muted-foreground mt-0.5 flex items-center justify-between">
+                          <span>${escapeHtml(occ.phone)}</span>
+                          <span class="opacity-0 group-hover:opacity-100 text-primary font-medium transition-opacity">Manage →</span>
+                        </div>
+                      </button>
+                    `);
+                  } else {
+                    bedsHtml.push(`
+                      <button
+                        onclick="openGuestModal(null, '${room.id}', ${b})"
+                        class="text-left p-3.5 rounded-xl border border-dashed border-input bg-background/60 hover:bg-accent/60 hover:border-primary/40 transition-all group"
+                      >
+                        <div class="flex items-center justify-between mb-1.5">
+                          <span class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Bed ${b} · Vacant</span>
+                          <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors"></i>
+                        </div>
+                        <div class="text-sm font-medium text-muted-foreground group-hover:text-foreground">Assign Resident</div>
+                        <div class="text-xs text-muted-foreground/75 mt-0.5">${formatINR(room.rent)} / month</div>
+                      </button>
+                    `);
+                  }
+                }
+
+                return `
+                  <div class="panel p-6 flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-start justify-between gap-3 mb-4">
+                        <div>
+                          <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-secondary text-secondary-foreground">${escapeHtml(room.floor)}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium ${room.ac ? "bg-sky-50 text-sky-800 border border-sky-200/70" : "bg-secondary text-muted-foreground"}">${room.ac ? "AC" : "Non-AC"}</span>
+                            <span class="text-xs text-muted-foreground">${escapeHtml(room.sharing)}</span>
+                          </div>
+                          <h2 class="text-2xl text-foreground mt-2">Room ${escapeHtml(room.number)} — ${escapeHtml(room.name)}</h2>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <div class="font-heading text-2xl text-primary leading-none">${formatINR(room.rent)}</div>
+                          <div class="text-[11px] text-muted-foreground mt-1">per bed / mo</div>
+                        </div>
+                      </div>
+
+                      <!-- Amenities -->
+                      ${
+                        room.amenities && room.amenities.length
+                          ? `<div class="flex flex-wrap gap-1.5 mb-5">
+                              ${room.amenities
+                                .map((a) => `<span class="px-2 py-0.5 rounded-md bg-muted text-[11px] font-medium text-muted-foreground">${escapeHtml(a)}</span>`)
+                                .join("")}
+                            </div>`
+                          : ""
+                      }
+
+                      <!-- Bed Matrix -->
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${bedsHtml.join("")}
+                      </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 mt-5 border-t border-border/70">
+                      <span class="text-xs text-muted-foreground font-medium">${occCount} of ${cap} beds occupied</span>
+                      <div class="flex items-center gap-1.5">
+                        <button onclick="openRoomModal('${room.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-foreground bg-secondary hover:bg-accent transition-colors inline-flex items-center gap-1.5">
+                          <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
+                        </button>
+                        <button onclick="deleteRoom('${room.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-destructive hover:bg-destructive/10 transition-colors inline-flex items-center gap-1.5">
+                          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+
+          ${
+            state.rooms.length === 0
+              ? `<div class="panel p-12 text-center">
+                  <i data-lucide="building-2" class="w-10 h-10 mx-auto text-muted-foreground/50 mb-3"></i>
+                  <h3 class="text-2xl text-foreground">No Rooms Configured</h3>
+                  <p class="text-sm text-muted-foreground mt-1 mb-5">Create your first PG room to start assigning residents and beds.</p>
+                  <button onclick="openRoomModal()" class="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-medium">Add New Room</button>
+                </div>`
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 3: GUESTS & REGISTER
+    // =========================================================================
+    function renderGuestsView() {
+      const { guestSearch, guestRoom, guestRentStatus, guestActiveStatus } = state.filters;
+      const q = guestSearch.trim().toLowerCase();
+
+      const filtered = state.guests.filter((g) => {
+        if (guestActiveStatus === "active" && !g.active) return false;
+        if (guestActiveStatus === "vacated" && g.active) return false;
+        if (guestRoom !== "all" && g.roomId !== guestRoom) return false;
+        if (guestRentStatus !== "all" && g.rentStatus !== guestRentStatus) return false;
+        if (q) {
+          const hay = `${g.name} ${g.phone} ${g.email} ${g.idNumber} ${g.occupation}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      return `
+        <div class="space-y-6 animate-rise">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <p class="eyebrow">Resident Directory</p>
+              <h1 class="text-4xl sm:text-5xl text-foreground mt-1 leading-none">Guests & Register</h1>
+            </div>
+            <button onclick="openGuestModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium shadow-xs transition-colors">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              Register Guest
+            </button>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="panel p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"></i>
+              <input
+                type="text"
+                value="${escapeHtml(guestSearch)}"
+                oninput="updateFilter('guestSearch', this.value)"
+                placeholder="Search name, phone, ID..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40"
+              />
+            </div>
+
+            <select onchange="updateFilter('guestRoom', this.value)" class="px-3 py-2 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40">
+              <option value="all" ${guestRoom === "all" ? "selected" : ""}>All Rooms</option>
+              ${state.rooms
+                .map((r) => `<option value="${r.id}" ${guestRoom === r.id ? "selected" : ""}>Room ${escapeHtml(r.number)} — ${escapeHtml(r.name)}</option>`)
+                .join("")}
+            </select>
+
+            <select onchange="updateFilter('guestRentStatus', this.value)" class="px-3 py-2 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40">
+              <option value="all" ${guestRentStatus === "all" ? "selected" : ""}>All Rent Status</option>
+              <option value="Paid" ${guestRentStatus === "Paid" ? "selected" : ""}>Paid</option>
+              <option value="Pending" ${guestRentStatus === "Pending" ? "selected" : ""}>Pending</option>
+            </select>
+
+            <select onchange="updateFilter('guestActiveStatus', this.value)" class="px-3 py-2 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40">
+              <option value="active" ${guestActiveStatus === "active" ? "selected" : ""}>Active Residents</option>
+              <option value="vacated" ${guestActiveStatus === "vacated" ? "selected" : ""}>Vacated / Checked Out</option>
+              <option value="all" ${guestActiveStatus === "all" ? "selected" : ""}>All Records</option>
+            </select>
+          </div>
+
+          <!-- Table -->
+          <div class="panel overflow-hidden">
+            <div class="overflow-x-auto no-scrollbar">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-secondary/60 border-b border-border">
+                  <tr class="text-xs uppercase tracking-wider text-muted-foreground">
+                    <th class="py-3.5 px-5 font-semibold">Resident</th>
+                    <th class="py-3.5 px-4 font-semibold">Room & Bed</th>
+                    <th class="py-3.5 px-4 font-semibold">ID Proof</th>
+                    <th class="py-3.5 px-4 font-semibold">Rent / Deposit</th>
+                    <th class="py-3.5 px-4 font-semibold">Status</th>
+                    <th class="py-3.5 px-5 font-semibold text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border/60">
+                  ${filtered
+                    .map((g) => {
+                      const r = getRoomById(g.roomId);
+                      return `
+                        <tr class="hover:bg-secondary/35 transition-colors">
+                          <td class="py-3.5 px-5">
+                            <div class="font-semibold text-foreground">${escapeHtml(g.name)}</div>
+                            <div class="text-xs text-muted-foreground">${escapeHtml(g.phone)}${g.occupation ? " · " + escapeHtml(g.occupation) : ""}</div>
+                          </td>
+                          <td class="py-3.5 px-4">
+                            ${
+                              g.active
+                                ? `<span class="font-medium text-foreground">Room ${r ? escapeHtml(r.number) : "—"}</span> <span class="text-xs text-muted-foreground">· Bed ${g.bedNumber}</span>`
+                                : `<span class="text-xs text-muted-foreground italic">Vacated</span>`
+                            }
+                          </td>
+                          <td class="py-3.5 px-4">
+                            <div class="text-xs font-medium text-foreground">${escapeHtml(g.idType)}</div>
+                            <div class="text-xs font-mono text-muted-foreground">${escapeHtml(g.idNumber)}</div>
+                          </td>
+                          <td class="py-3.5 px-4">
+                            <div class="font-medium">${formatINR(g.rent)}</div>
+                            <div class="text-xs text-muted-foreground">Dep: ${formatINR(g.deposit)}</div>
+                          </td>
+                          <td class="py-3.5 px-4">
+                            ${
+                              g.active
+                                ? `<button onclick="toggleRentStatus('${g.id}')" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium transition-colors ${
+                                    g.rentStatus === "Paid"
+                                      ? "bg-emerald-50 text-emerald-800 border border-emerald-200/70 hover:bg-emerald-100"
+                                      : "bg-amber-50 text-amber-800 border border-amber-200/70 hover:bg-amber-100"
+                                  }">${g.rentStatus}</button>`
+                                : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-muted text-muted-foreground">Checked Out</span>`
+                            }
+                          </td>
+                          <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                              <button onclick="openGuestModal('${g.id}')" title="Edit guest" class="p-2 rounded-lg hover:bg-secondary text-foreground transition-colors">
+                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                              </button>
+                              ${
+                                g.active
+                                  ? `<button onclick="vacateGuest('${g.id}')" title="Check out & free bed" class="p-2 rounded-lg hover:bg-destructive/10 text-destructive transition-colors">
+                                      <i data-lucide="log-out" class="w-4 h-4"></i>
+                                    </button>`
+                                  : ""
+                              }
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+            ${
+              filtered.length === 0
+                ? `<div class="p-10 text-center text-sm text-muted-foreground">No resident records match your current filters.</div>`
+                : ""
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function updateFilter(key, val) {
+      state.filters[key] = val;
+      render();
+    }
+
+    // =========================================================================
+    // VIEW 4: RENT LEDGER
+    // =========================================================================
+    function renderRentLedgerView() {
+      const activeGuests = state.guests.filter((g) => g.active);
+      const totalExpected = activeGuests.reduce((s, g) => s + Number(g.rent), 0);
+      const collected = activeGuests.filter((g) => g.rentStatus === "Paid").reduce((s, g) => s + Number(g.rent), 0);
+      const pending = totalExpected - collected;
+      const totalDeposits = activeGuests.reduce((s, g) => s + Number(g.deposit || 0), 0);
+
+      return `
+        <div class="space-y-6 animate-rise">
+          <div>
+            <p class="eyebrow">Financials</p>
+            <h1 class="text-4xl sm:text-5xl text-foreground mt-1 leading-none">Rent Ledger</h1>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="panel p-5">
+              <p class="eyebrow">Collected This Month</p>
+              <div class="font-heading text-4xl text-emerald-900 mt-2">${formatINR(collected)}</div>
+            </div>
+            <div class="panel p-5">
+              <p class="eyebrow">Pending Balance</p>
+              <div class="font-heading text-4xl text-amber-800 mt-2">${formatINR(pending)}</div>
+            </div>
+            <div class="panel p-5">
+              <p class="eyebrow">Security Deposits Held</p>
+              <div class="font-heading text-4xl text-foreground mt-2">${formatINR(totalDeposits)}</div>
+            </div>
+          </div>
+
+          <div class="panel overflow-hidden">
+            <div class="overflow-x-auto no-scrollbar">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-secondary/60 border-b border-border">
+                  <tr class="text-xs uppercase tracking-wider text-muted-foreground">
+                    <th class="py-3.5 px-5 font-semibold">Resident</th>
+                    <th class="py-3.5 px-4 font-semibold">Room & Bed</th>
+                    <th class="py-3.5 px-4 font-semibold">Monthly Rent</th>
+                    <th class="py-3.5 px-4 font-semibold">Deposit</th>
+                    <th class="py-3.5 px-4 font-semibold">Status</th>
+                    <th class="py-3.5 px-5 font-semibold text-right">Quick Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border/60">
+                  ${activeGuests
+                    .map((g) => {
+                      const r = getRoomById(g.roomId);
+                      const isPaid = g.rentStatus === "Paid";
+                      return `
+                        <tr class="hover:bg-secondary/35 transition-colors">
+                          <td class="py-3.5 px-5 font-medium text-foreground">${escapeHtml(g.name)}</td>
+                          <td class="py-3.5 px-4 text-muted-foreground">Room ${r ? escapeHtml(r.number) : "—"} · Bed ${g.bedNumber}</td>
+                          <td class="py-3.5 px-4 font-semibold">${formatINR(g.rent)}</td>
+                          <td class="py-3.5 px-4 text-muted-foreground">${formatINR(g.deposit)}</td>
+                          <td class="py-3.5 px-4">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                              isPaid
+                                ? "bg-emerald-50 text-emerald-800 border border-emerald-200/70"
+                                : "bg-amber-50 text-amber-800 border border-amber-200/70"
+                            }">${g.rentStatus}</span>
+                          </td>
+                          <td class="py-3.5 px-5 text-right">
+                            <button
+                              onclick="toggleRentStatus('${g.id}')"
+                              class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+                                isPaid
+                                  ? "bg-secondary hover:bg-amber-50 hover:text-amber-900 text-secondary-foreground border border-border"
+                                  : "bg-primary hover:bg-primary/90 text-primary-foreground"
+                              }"
+                            >
+                              ${isPaid ? "Mark Pending" : "Mark Paid"}
+                            </button>
+                          </td>
+                        </tr>
+                      `;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // VIEW 5: GUEST SELF-REGISTRATION PORTAL
+    // =========================================================================
+    function renderGuestSelfRegistrationView() {
+      const availableBeds = getAvailableBeds();
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-6 animate-rise">
+          <div class="text-center sm:text-left">
+            <p class="eyebrow">Resident Self-Registration</p>
+            <h1 class="text-4xl sm:text-5xl text-foreground mt-1 leading-none">Welcome to Veranda Living</h1>
+            <p class="text-sm text-muted-foreground mt-2">Select an available room & bed below and fill in your registration details.</p>
+          </div>
+
+          <form onsubmit="handleGuestSelfRegister(event)" class="panel p-6 sm:p-8 space-y-5">
+            ${
+              availableBeds.length === 0
+                ? `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">
+                    Currently all beds are occupied. Please speak with the PG manager.
+                  </div>`
+                : ""
+            }
+
+            <div>
+              <label class="eyebrow block mb-1.5">Choose Available Room & Bed *</label>
+              <select name="bedChoice" required class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40">
+                <option value="">— Select a vacant bed —</option>
+                ${availableBeds
+                  .map(
+                    (b) =>
+                      `<option value="${b.roomId}::${b.bedNumber}::${b.rent}">Room ${escapeHtml(b.roomNumber)} (${escapeHtml(b.roomName)} · ${escapeHtml(b.sharing)} ${b.ac ? "AC" : "Non-AC"}) — Bed ${b.bedNumber} — ${formatINR(b.rent)}/mo</option>`
+                  )
+                  .join("")}
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="eyebrow block mb-1.5">Full Name *</label>
+                <input name="name" required placeholder="e.g. Ananya Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+              </div>
+              <div>
+                <label class="eyebrow block mb-1.5">Phone Number *</label>
+                <input name="phone" required placeholder="e.g. 98400 12345" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+              </div>
+              <div>
+                <label class="eyebrow block mb-1.5">Email Address</label>
+                <input type="email" name="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+              </div>
+              <div>
+                <label class="eyebrow block mb-1.5">Occupation / College</label>
+                <input name="occupation" placeholder="e.g. Software Engineer / Student" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+              </div>
+              <div>
+                <label class="eyebrow block mb-1.5">ID Proof Type *</label>
+                <select name="idType" required class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40">
+                  <option value="Aadhaar">Aadhaar Card</option>
+                  <option value="PAN">PAN Card</option>
+                  <option value="Passport">Passport</option>
+                </select>
+              </div>
+              <div>
+                <label class="eyebrow block mb-1.5">ID Proof Number *</label>
+                <input name="idNumber" required placeholder="Enter ID number" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+              </div>
+              <div>
+                <label class="eyebrow block mb-1.5">Emergency Contact *</label>
+                <input name="emergencyContact" required placeholder="Parent / Guardian phone" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+              </div>
+              <div>
+                <label class="eyebrow block mb-1.5">Joining Date *</label>
+                <input type="date" name="joinDate" required value="${new Date().toISOString().split("T")[0]}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <p class="text-xs text-muted-foreground">Rent & security deposit will be confirmed by the manager upon check-in.</p>
+              <button
+                type="submit"
+                ${availableBeds.length === 0 ? "disabled" : ""}
+                class="px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground text-sm font-medium shadow-xs transition-colors"
+              >
+                Complete Registration
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function handleGuestSelfRegister(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const bedChoice = String(fd.get("bedChoice") || "");
+      if (!bedChoice) return showToast("Please select an available bed.", "warning");
+      const [roomId, bedNumberStr, rentStr] = bedChoice.split("::");
+      const rent = Number(rentStr) || 0;
+
+      const newGuest = {
+        id: uid("g"),
+        name: String(fd.get("name")).trim(),
+        phone: String(fd.get("phone")).trim(),
+        email: String(fd.get("email") || "").trim(),
+        idType: String(fd.get("idType")),
+        idNumber: String(fd.get("idNumber")).trim(),
+        emergencyContact: String(fd.get("emergencyContact")).trim(),
+        occupation: String(fd.get("occupation") || "").trim(),
+        joinDate: String(fd.get("joinDate")),
+        roomId,
+        bedNumber: Number(bedNumberStr),
+        rent,
+        deposit: rent * 2,
+        rentStatus: "Pending",
+        active: true,
+      };
+
+      state.guests.unshift(newGuest);
+      saveState();
+      showToast(`Welcome ${newGuest.name}! You're registered in Bed ${newGuest.bedNumber}.`);
+      e.target.reset();
+      render();
+    }
+
+    // =========================================================================
+    // MODALS: ROOM CRUD
+    // =========================================================================
+    function openRoomModal(roomId = null) {
+      const room = roomId ? getRoomById(roomId) : null;
+      const body = `
+        <form onsubmit="saveRoom(event, '${room ? room.id : ""}')" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="eyebrow block mb-1.5">Room Number *</label>
+              <input name="number" required value="${room ? escapeHtml(room.number) : ""}" placeholder="e.g. 302" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Room Name *</label>
+              <input name="name" required value="${room ? escapeHtml(room.name) : ""}" placeholder="e.g. Neem Double" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Floor *</label>
+              <input name="floor" required value="${room ? escapeHtml(room.floor) : "1st Floor"}" placeholder="e.g. 2nd Floor" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Sharing Type *</label>
+              <select name="sharing" onchange="syncCapacityFromSharing(this)" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40">
+                ${["Single", "Double", "Triple", "4-Sharing"]
+                  .map((s) => `<option value="${s}" ${room && room.sharing === s ? "selected" : ""}>${s}</option>`)
+                  .join("")}
+              </select>
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Bed Capacity *</label>
+              <input type="number" id="room-capacity-input" name="capacity" min="1" max="8" required value="${room ? room.capacity : 1}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Monthly Rent / Bed (₹) *</label>
+              <input type="number" name="rent" min="0" required value="${room ? room.rent : 8500}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+          </div>
+
+          <div>
+            <label class="eyebrow block mb-1.5">Amenities (comma-separated)</label>
+            <input name="amenities" value="${room ? escapeHtml((room.amenities || []).join(", ")) : "Wi-Fi, Wardrobe, Geyser"}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+          </div>
+
+          <label class="inline-flex items-center gap-2.5 text-sm font-medium cursor-pointer">
+            <input type="checkbox" name="ac" ${room && room.ac ? "checked" : ""} class="w-4 h-4 rounded accent-primary" />
+            Air Conditioned (AC) Room
+          </label>
+
+          <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-border/70">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-secondary text-secondary-foreground text-sm font-medium">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium">${room ? "Save Changes" : "Create Room"}</button>
+          </div>
+        </form>
+      `;
+      openModal(room ? "Edit Room" : "New Inventory", room ? `Room ${room.number}` : "Add New Room", body);
+    }
+
+    function syncCapacityFromSharing(sel) {
+      const map = { Single: 1, Double: 2, Triple: 3, "4-Sharing": 4 };
+      const input = document.getElementById("room-capacity-input");
+      if (input && map[sel.value]) input.value = map[sel.value];
+    }
+
+    function saveRoom(e, roomId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = {
+        number: String(fd.get("number")).trim(),
+        name: String(fd.get("name")).trim(),
+        floor: String(fd.get("floor")).trim(),
+        sharing: String(fd.get("sharing")),
+        capacity: Number(fd.get("capacity")),
+        rent: Number(fd.get("rent")),
+        ac: fd.get("ac") === "on",
+        amenities: String(fd.get("amenities") || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      };
+
+      if (roomId) {
+        const idx = state.rooms.findIndex((r) => r.id === roomId);
+        if (idx !== -1) state.rooms[idx] = { ...state.rooms[idx], ...data };
+        showToast(`Updated Room ${data.number}.`);
+      } else {
+        state.rooms.push({ id: uid("r"), ...data });
+        showToast(`Added Room ${data.number} (${data.sharing}).`);
+      }
+
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function deleteRoom(roomId) {
+      const occ = state.guests.some((g) => g.active && g.roomId === roomId);
+      if (occ) {
+        return showToast("Cannot delete a room with active residents. Check them out first.", "error");
+      }
+      state.rooms = state.rooms.filter((r) => r.id !== roomId);
+      saveState();
+      showToast("Room deleted.");
+      render();
+    }
+
+    // =========================================================================
+    // MODALS: GUEST CRUD & OCCUPIED BED QUICK VIEW
+    // =========================================================================
+    function openGuestModal(guestId = null, prefillRoomId = null, prefillBed = null) {
+      const guest = guestId ? state.guests.find((g) => g.id === guestId) : null;
+      const availableBeds = getAvailableBeds();
+
+      // Build bed options (include guest's current bed if editing)
+      const options = [];
+      if (guest && guest.active) {
+        const curRoom = getRoomById(guest.roomId);
+        options.push({
+          value: `${guest.roomId}::${guest.bedNumber}`,
+          label: `Room ${curRoom ? curRoom.number : "—"} · Bed ${guest.bedNumber} (Current)`,
+          selected: true,
+        });
+      }
+      availableBeds.forEach((b) => {
+        const isPrefill = !guest && prefillRoomId === b.roomId && Number(prefillBed) === Number(b.bedNumber);
+        options.push({
+          value: `${b.roomId}::${b.bedNumber}`,
+          label: `Room ${b.roomNumber} (${b.roomName}) · Bed ${b.bedNumber} — ${formatINR(b.rent)}/mo`,
+          selected: isPrefill,
+        });
+      });
+
+      const body = `
+        <form onsubmit="saveGuest(event, '${guest ? guest.id : ""}')" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="eyebrow block mb-1.5">Full Name *</label>
+              <input name="name" required value="${guest ? escapeHtml(guest.name) : ""}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Phone Number *</label>
+              <input name="phone" required value="${guest ? escapeHtml(guest.phone) : ""}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Email</label>
+              <input type="email" name="email" value="${guest ? escapeHtml(guest.email || "") : ""}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Occupation / College</label>
+              <input name="occupation" value="${guest ? escapeHtml(guest.occupation || "") : ""}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">ID Proof Type *</label>
+              <select name="idType" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40">
+                ${["Aadhaar", "PAN", "Passport"]
+                  .map((t) => `<option value="${t}" ${guest && guest.idType === t ? "selected" : ""}>${t}</option>`)
+                  .join("")}
+              </select>
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">ID Number *</label>
+              <input name="idNumber" required value="${guest ? escapeHtml(guest.idNumber) : ""}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Emergency Contact</label>
+              <input name="emergencyContact" value="${guest ? escapeHtml(guest.emergencyContact || "") : ""}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Joining Date</label>
+              <input type="date" name="joinDate" value="${guest ? guest.joinDate : new Date().toISOString().split("T")[0]}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+          </div>
+
+          <div>
+            <label class="eyebrow block mb-1.5">Assign Room & Bed *</label>
+            <select name="bedAssign" required class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40">
+              ${options.length ? options.map((o) => `<option value="${o.value}" ${o.selected ? "selected" : ""}>${escapeHtml(o.label)}</option>`).join("") : `<option value="">No vacant beds available</option>`}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="eyebrow block mb-1.5">Monthly Rent (₹)</label>
+              <input type="number" name="rent" required value="${guest ? guest.rent : prefillRoomId ? getRoomById(prefillRoomId)?.rent || 8000 : 8000}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Deposit (₹)</label>
+              <input type="number" name="deposit" required value="${guest ? guest.deposit : prefillRoomId ? (getRoomById(prefillRoomId)?.rent || 8000) * 2 : 16000}" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40" />
+            </div>
+            <div>
+              <label class="eyebrow block mb-1.5">Rent Status</label>
+              <select name="rentStatus" class="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background text-sm focus:outline-none focus:ring-2 focus:ring-ring/40">
+                <option value="Paid" ${guest && guest.rentStatus === "Paid" ? "selected" : ""}>Paid</option>
+                <option value="Pending" ${!guest || guest.rentStatus === "Pending" ? "selected" : ""}>Pending</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-border/70">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-secondary text-secondary-foreground text-sm font-medium">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-medium">${guest ? "Save Changes" : "Register Resident"}</button>
+          </div>
+        </form>
+      `;
+      openModal(guest ? "Resident Profile" : "Check-In", guest ? escapeHtml(guest.name) : "Register New Guest", body);
+    }
+
+    function saveGuest(e, guestId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const bedAssign = String(fd.get("bedAssign") || "");
+      if (!bedAssign) return showToast("Please select a valid room & bed.", "warning");
+      const [roomId, bedNumberStr] = bedAssign.split("::");
+
+      const data = {
+        name: String(fd.get("name")).trim(),
+        phone: String(fd.get("phone")).trim(),
+        email: String(fd.get("email") || "").trim(),
+        occupation: String(fd.get("occupation") || "").trim(),
+        idType: String(fd.get("idType")),
+        idNumber: String(fd.get("idNumber")).trim(),
+        emergencyContact: String(fd.get("emergencyContact") || "").trim(),
+        joinDate: String(fd.get("joinDate")),
+        roomId,
+        bedNumber: Number(bedNumberStr),
+        rent: Number(fd.get("rent")),
+        deposit: Number(fd.get("deposit")),
+        rentStatus: String(fd.get("rentStatus")),
+        active: true,
+      };
+
+      if (guestId) {
+        const idx = state.guests.findIndex((g) => g.id === guestId);
+        if (idx !== -1) state.guests[idx] = { ...state.guests[idx], ...data };
+        showToast(`Updated ${data.name}.`);
+      } else {
+        state.guests.unshift({ id: uid("g"), ...data });
+        showToast(`Registered ${data.name} to Bed ${data.bedNumber}.`);
+      }
+
+      saveState();
+      closeModal();
+      render();
+    }
+
+    function openOccupiedBedModal(guestId) {
+      const g = state.guests.find((x) => x.id === guestId);
+      if (!g) return;
+      const r = getRoomById(g.roomId);
+      const body = `
+        <div class="space-y-5">
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="p-3.5 rounded-xl bg-secondary/60">
+              <div class="eyebrow">Room & Bed</div>
+              <div class="font-semibold text-foreground mt-1">Room ${r ? escapeHtml(r.number) : "—"} · Bed ${g.bedNumber}</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-secondary/60">
+              <div class="eyebrow">Rent Status</div>
+              <div class="font-semibold mt-1 ${g.rentStatus === "Paid" ? "text-emerald-800" : "text-amber-800"}">${g.rentStatus} (${formatINR(g.rent)})</div>
+            </div>
+            <div>
+              <div class="eyebrow">Phone</div>
+              <div class="text-foreground mt-0.5">${escapeHtml(g.phone)}</div>
+            </div>
+            <div>
+              <div class="eyebrow">ID Proof</div>
+              <div class="text-foreground mt-0.5">${escapeHtml(g.idType)} · <span class="font-mono text-xs">${escapeHtml(g.idNumber)}</span></div>
+            </div>
+            <div>
+              <div class="eyebrow">Occupation</div>
+              <div class="text-foreground mt-0.5">${escapeHtml(g.occupation || "—")}</div>
+            </div>
+            <div>
+              <div class="eyebrow">Joined</div>
+              <div class="text-foreground mt-0.5">${escapeHtml(g.joinDate || "—")}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-border/70">
+            <button onclick="vacateGuest('${g.id}'); closeModal();" class="px-4 py-2 rounded-xl text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors inline-flex items-center gap-1.5">
+              <i data-lucide="log-out" class="w-4 h-4"></i> Check Out / Vacate
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleRentStatus('${g.id}'); closeModal();" class="px-4 py-2 rounded-xl bg-secondary hover:bg-accent text-sm font-medium transition-colors">
+                Mark ${g.rentStatus === "Paid" ? "Pending" : "Paid"}
+              </button>
+              <button onclick="openGuestModal('${g.id}')" class="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-medium">
+                Edit / Transfer
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      openModal("Occupied Bed", escapeHtml(g.name), body);
+    }
+
+    function toggleRentStatus(guestId) {
+      const g = state.guests.find((x) => x.id === guestId);
+      if (!g) return;
+      g.rentStatus = g.rentStatus === "Paid" ? "Pending" : "Paid";
+      saveState();
+      showToast(`${g.name}'s rent marked as ${g.rentStatus}.`);
+      render();
+    }
+
+    function vacateGuest(guestId) {
+      const g = state.guests.find((x) => x.id === guestId);
+      if (!g) return;
+      g.active = false;
+      saveState();
+      showToast(`${g.name} checked out. Bed is now vacant.`);
+      render();
+    }
+
+    function confirmResetData() {
+      state.rooms = JSON.parse(JSON.stringify(DEFAULT_ROOMS));
+      state.guests = JSON.parse(JSON.stringify(DEFAULT_GUESTS));
+      saveState();
+      showToast("Sample PG data restored.");
+      render();
+    }
+
+    // Boot
+    loadState();
+    setPortalMode("manager");
   </script>
 </body>
 </html>
